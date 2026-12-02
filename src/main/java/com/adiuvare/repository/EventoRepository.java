@@ -6,4 +6,7 @@ import java.util.List;
 
 public interface EventoRepository extends JpaRepository<Evento, Integer> {
     List<Evento> findByAsociacion_IdUsuario(Integer idAsociacion);
+    boolean existsByAsociacion_IdUsuario(Integer idAsociacion);
+    boolean existsByCategoria_IdCategoria(Integer idCategoria);
+
 }

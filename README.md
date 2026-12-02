@@ -111,14 +111,34 @@ Verifica: `curl http://localhost:8080/api/categorias` - devuelve JSON con catego
 
 ## 7. Endpoints principales
 
+La API cuenta con **4 CRUDs completos** (Evento, Categoría, Usuario e Inscripción), además de los endpoints de autenticación y la gestión de favoritos.
+
+### Autenticación y Usuarios
 | Método | Endpoint | Descripción |
 | :--- | :--- | :--- |
-| POST | `/api/auth/register` | Registro |
-| POST | `/api/auth/login` | Login (devuelve JWT) |
-| GET/POST/PUT/DELETE | `/api/eventos` | CRUD de eventos |
-| GET/POST | `/api/categorias` | Listar / crear categorías |
-| GET/POST | `/api/favoritos` | Listar / toggle favorito |
-| GET/POST/DELETE | `/api/inscripciones` | Listar / crear / eliminar inscripción |
+| POST | `/api/auth/register` | Registro de un nuevo usuario |
+| POST | `/api/auth/login` | Login (devuelve el token JWT) |
+| GET/POST/PUT/DELETE | `/api/usuarios` | CRUD de usuarios (con validación de correo y borrado seguro) |
+| PUT | `/api/usuarios/{id}/foto` | Actualizar foto de perfil |
+
+### Eventos
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| GET/POST/PUT/DELETE | `/api/eventos` | CRUD completo de eventos |
+| GET | `/api/eventos/asociacion/{id}` | Listar eventos de una asociación concreta |
+
+### Categorías
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| GET/POST/PUT/DELETE | `/api/categorias` | CRUD completo de categorías (con validación de duplicados y borrado seguro) |
+
+### Relaciones N:M (Inscripciones y Favoritos)
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| GET/POST/PUT/DELETE | `/api/inscripciones` | CRUD completo de inscripciones (Voluntario - Evento) |
+| GET | `/api/inscripciones/voluntario/{id}` | Listar inscripciones de un voluntario |
+| GET/POST | `/api/favoritos` | Listar / Añadir o quitar favorito (Voluntario - Evento) |
+| GET | `/api/favoritos/voluntario/{id}` | Listar eventos favoritos de un voluntario |
 
 ---
 
@@ -129,7 +149,7 @@ Verifica: `curl http://localhost:8080/api/categorias` - devuelve JSON con catego
 
 ---
 
-## 9. Repos relacionados y gestión
+## 9. Repos relacionados
 
 - [Frontend React](https://github.com/Jvdith/adiuvare-app)
 - [App Android Kotlin](https://github.com/Jvdith/adiuvare-android)
