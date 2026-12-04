@@ -43,7 +43,7 @@ public class EventoController {
     @PostMapping
     public ResponseEntity<?> crear(@RequestBody Map<String, Object> body) {
         try {
-            // 1. Validar campos obligatorios
+
             Object idAsocObj = body.get("idAsociacion");
             Object idCatObj = body.get("idCategoria");
             String titulo = (String) body.get("titulo");
@@ -57,7 +57,7 @@ public class EventoController {
             Integer idAsociacion = ((Number) idAsocObj).intValue();
             Integer idCategoria = ((Number) idCatObj).intValue();
 
-            // 2. Cargar la asociación (verificando que existe y es del tipo correcto)
+
             var usuarioOpt = usuarioRepository.findById(idAsociacion);
             if (usuarioOpt.isEmpty()) {
                 return ResponseEntity.badRequest().body(Map.of("error", "Asociación no encontrada"));
@@ -67,11 +67,11 @@ public class EventoController {
             }
             Asociacion asoc = (Asociacion) usuarioOpt.get();
 
-            // 3. Cargar la categoría REAL de la BD (esto era el bug)
+
             Categoria cat = categoriaRepository.findById(idCategoria)
                     .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
 
-            // 4. Crear el evento
+
             Evento evento = new Evento();
             evento.setTitulo(titulo);
             evento.setDescripcion((String) body.getOrDefault("descripcion", ""));

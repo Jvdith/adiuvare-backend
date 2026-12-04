@@ -13,7 +13,7 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        // Solo insertar categorías si no existen
+
         if (categoriaRepository.count() > 0) return;
 
         categoriaRepository.save(crearCategoria("Animales"));
